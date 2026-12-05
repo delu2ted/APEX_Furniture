@@ -6,20 +6,33 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('materials', function (Blueprint $table) {
+
             $table->id();
+
+            $table->string('material_code')->unique();
+
+            $table->string('name');
+
+            $table->string('unit');
+
+            $table->decimal('quantity_on_hand', 12, 2)->default(0);
+
+            $table->decimal('reorder_level', 12, 2)->default(0);
+
+            $table->decimal('unit_cost', 12, 2)->default(0);
+
+            $table->string('supplier')->nullable();
+
             $table->timestamps();
+
+            $table->softDeletes();
+
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('materials');

@@ -6,20 +6,37 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('designs', function (Blueprint $table) {
+
             $table->id();
+
+            $table->foreignId('order_id')
+                ->constrained('orders')
+                ->cascadeOnDelete();
+
+            $table->foreignId('uploaded_by')
+                ->constrained('users')
+                ->restrictOnDelete();
+
+            $table->string('design_name');
+
+            $table->string('file_path');
+
+            $table->unsignedInteger('version')->default(1);
+
+            $table->string('status')->default('pending');
+
+            $table->text('revision_notes')->nullable();
+
+            $table->timestamp('approved_at')->nullable();
+
             $table->timestamps();
+
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('designs');
