@@ -2,48 +2,78 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
+        'role',
+        'phone',
+        'is_active',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
+    }
+
+    // A user may have a client profile.
+    public function client(): HasOne
+    {
+        return $this->hasOne(Client::class);
+    }
+
+    // Orders created by this user.
+    public function createdOrders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'created_by');
+    }
+
+    // Production tasks assigned to this user.
+    public function assignedTasks(): HasMany
+    {
+        return $this->hasMany(ProductionTask::class, 'assigned_to');
+    }
+
+    // Designs uploaded by this user.
+    public function uploadedDesigns(): HasMany
+    {
+        return $this->hasMany(Design::class, 'uploaded_by');
+    }
+
+    // Payments recorded by this user.
+    public function recordedPayments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'recorded_by');
+    }
+
+    // Materials usage records created by this user.
+    public function recordedMaterialUsages(): HasMany
+    {
+        return $this->hasMany(MaterialUsage::class, 'recorded_by');
+    }
+
+    // Check user role.
+    public function hasRole(string $role): bool
+    {
+        return $this->role === $role;
     }
 }
