@@ -44,7 +44,9 @@ class DashboardController extends Controller
             'totalMaterials',
             'pendingTasks',
             'outstandingPayments',
-            'recentOrders'
+            'recentOrders',
+            'lowStockMaterials',
+            'totalInventoryValue'
         ));
 
         $inProgressTasks = ProductionTask::where('status', 'in_progress')->count();
@@ -54,5 +56,15 @@ class DashboardController extends Controller
         $overdueTasks = ProductionTask::whereDate('scheduled_end', '<', today())
             ->whereNotIn('status', ['completed', 'cancelled'])
             ->count();
+
+        $lowStockMaterials = Material::whereColumn(
+            'quantity_on_hand',
+            '<=',
+            'reorder_level'
+        )->count();
+
+        $totalInventoryValue = Material::selectRaw(
+            'SUM(quantity_on_hand * unit_cost) as inventory_value'
+        )->value('inventory_value') ?? 0;
     }
 }

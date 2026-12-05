@@ -11,6 +11,8 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\DesignController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\MaterialUsageController;
+
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -24,6 +26,8 @@ Route::resource('categories', CategoryController::class);
 Route::resource('orders', OrderController::class);
 Route::resource('production-tasks', ProductionTaskController::class);
 Route::resource('materials', MaterialController::class);
+Route::resource('material-usages', MaterialUsageController::class)
+    ->only(['index', 'create', 'store', 'show']);
 Route::resource('invoices', InvoiceController::class);
 Route::resource('payments', PaymentController::class);
 Route::resource('designs', DesignController::class);
