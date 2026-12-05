@@ -1,0 +1,83 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+
+:root {
+    --primary-green: #198754;
+    --dark-green: #123D2A;
+    --medium-green: #276749;
+    --sage-green: #A3BFA8;
+    --light-green: #EAF3EC;
+    --background: #F5F7F4;
+    --white: #FFFFFF;
+    --gold: #C5A45D;
+    --dark-text: #26332B;
+    --muted-text: #77847A;
+    --border-color: #E2E8E3;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--dark-text);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* BUTTONS */
+
+.btn-success {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-success:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+}
+
+/* CARDS */
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.card-header {
+    background-color: var(--white);
+    font-weight: 600;
+}
+
+/* TABLES */
+
+.table thead th {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+    font-weight: 600;
+}
+
+/* STATUS BADGES */
+
+.status-approved {
+    background-color: #D1E7DD;
+    color: #0F5132;
+}
+
+.status-pending {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+
+.status-production {
+    background-color: #CFE2FF;
+    color: #084298;
+}
+
+.status-completed {
+    background-color: #D1E7DD;
+    color: #0F5132;
+}
