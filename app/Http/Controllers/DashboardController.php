@@ -46,5 +46,13 @@ class DashboardController extends Controller
             'outstandingPayments',
             'recentOrders'
         ));
+
+        $inProgressTasks = ProductionTask::where('status', 'in_progress')->count();
+
+        $completedTasks = ProductionTask::where('status', 'completed')->count();
+
+        $overdueTasks = ProductionTask::whereDate('scheduled_end', '<', today())
+            ->whereNotIn('status', ['completed', 'cancelled'])
+            ->count();
     }
 }
