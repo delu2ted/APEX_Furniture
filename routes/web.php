@@ -29,7 +29,7 @@ Route::resource('materials', MaterialController::class);
 Route::resource('material-usages', MaterialUsageController::class)
     ->only(['index', 'create', 'store', 'show']);
 Route::resource('invoices', InvoiceController::class);
-Route::resource('payments', PaymentController::class);
+Route::resource('payments', PaymentController::class)->only(['index', 'create', 'store', 'show']);
 Route::resource('designs', DesignController::class);
 
 Route::get('/reports', [ReportController::class, 'index'])

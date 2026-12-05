@@ -2,14 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
     use HasFactory;
 
+    /**
+     * Fields that can be mass assigned.
+     */
     protected $fillable = [
         'payment_reference',
         'invoice_id',
@@ -21,6 +24,9 @@ class Payment extends Model
         'notes',
     ];
 
+    /**
+     * Data type conversions.
+     */
     protected function casts(): array
     {
         return [
@@ -29,11 +35,17 @@ class Payment extends Model
         ];
     }
 
+    /**
+     * A payment belongs to one invoice.
+     */
     public function invoice(): BelongsTo
     {
         return $this->belongsTo(Invoice::class);
     }
 
+    /**
+     * A payment is recorded by one system user.
+     */
     public function recorder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recorded_by');

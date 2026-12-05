@@ -60,6 +60,9 @@ class Invoice extends Model
 
     public function getBalanceAttribute(): float
     {
-        return (float) $this->total_amount - $this->amount_paid;
+        return round(
+            (float) $this->total_amount - $this->amount_paid,
+            2
+        );
     }
 }
