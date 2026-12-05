@@ -1,7 +1,6 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
-
 :root {
     --primary-green: #198754;
     --dark-green: #123D2A;
@@ -27,8 +26,6 @@ a {
     text-decoration: none;
 }
 
-/* BUTTONS */
-
 .btn-success {
     background-color: var(--primary-green);
     border-color: var(--primary-green);
@@ -39,12 +36,10 @@ a {
     border-color: var(--dark-green);
 }
 
-/* CARDS */
-
 .card {
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 .card-header {
@@ -52,15 +47,11 @@ a {
     font-weight: 600;
 }
 
-/* TABLES */
-
 .table thead th {
     background-color: var(--light-green);
     color: var(--dark-green);
     font-weight: 600;
 }
-
-/* STATUS BADGES */
 
 .status-approved {
     background-color: #D1E7DD;

@@ -28,7 +28,7 @@ return new class extends Migration
 
             $table->string('email')->nullable();
 
-            $table->string('phone');
+            $table->string('phone')->nullable();
 
             $table->text('address')->nullable();
 
