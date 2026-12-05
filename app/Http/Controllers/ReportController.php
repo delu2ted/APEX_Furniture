@@ -56,6 +56,12 @@ class ReportController extends Controller
             ->groupBy('status')
             ->pluck('total', 'status');
 
+        $ordersByMonth = (clone $orders)
+            ->selectRaw("DATE_FORMAT(order_date, '%Y-%m') as month, SUM(total_amount) as total")
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get();
+
         /*
         |--------------------------------------------------------------------------
         | 2. FINANCIAL REPORT
@@ -172,6 +178,7 @@ class ReportController extends Controller
             'totalSales',
             'averageOrderValue',
             'ordersByStatus',
+            'ordersByMonth',
 
             // Financial
             'totalInvoices',

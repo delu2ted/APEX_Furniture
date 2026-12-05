@@ -12,24 +12,52 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        // Client Statistics
         $totalClients = Client::count();
 
+        // Order Statistics
         $totalOrders = Order::count();
 
         $pendingOrders = Order::where('status', 'pending')->count();
 
-        $productionOrders = Order::where('status', 'in_production')->count();
+        $inProductionOrders = Order::where('status', 'in_production')->count();
 
         $completedOrders = Order::where('status', 'completed')->count();
 
-        $totalMaterials = Material::count();
-
+        // Production Statistics
         $pendingTasks = ProductionTask::where('status', 'pending')->count();
 
-        $outstandingPayments = Invoice::whereIn('status', ['unpaid', 'partially_paid'])
+        $inProgressTasks = ProductionTask::where('status', 'in_progress')->count();
+
+        $completedTasks = ProductionTask::where('status', 'completed')->count();
+
+        $overdueTasks = ProductionTask::whereNotNull('scheduled_end')
+            ->where('scheduled_end', '<', now())
+            ->whereNotIn('status', ['completed', 'cancelled'])
+            ->count();
+
+        // Financial Statistics
+        $outstandingPayments = Invoice::whereIn(
+            'status',
+            ['unpaid', 'partially_paid']
+        )
             ->get()
             ->sum(fn ($invoice) => $invoice->balance);
 
+        // Inventory Statistics
+        $totalMaterials = Material::count();
+
+        $lowStockMaterials = Material::whereColumn(
+            'quantity_on_hand',
+            '<=',
+            'reorder_level'
+        )->count();
+
+        $totalInventoryValue = Material::selectRaw(
+            'COALESCE(SUM(quantity_on_hand * unit_cost), 0) as inventory_value'
+        )->value('inventory_value');
+
+        // Recent Orders
         $recentOrders = Order::with('client')
             ->latest()
             ->take(5)
@@ -39,32 +67,17 @@ class DashboardController extends Controller
             'totalClients',
             'totalOrders',
             'pendingOrders',
-            'productionOrders',
+            'inProductionOrders',
             'completedOrders',
-            'totalMaterials',
             'pendingTasks',
+            'inProgressTasks',
+            'completedTasks',
+            'overdueTasks',
             'outstandingPayments',
-            'recentOrders',
+            'totalMaterials',
             'lowStockMaterials',
-            'totalInventoryValue'
+            'totalInventoryValue',
+            'recentOrders'
         ));
-
-        $inProgressTasks = ProductionTask::where('status', 'in_progress')->count();
-
-        $completedTasks = ProductionTask::where('status', 'completed')->count();
-
-        $overdueTasks = ProductionTask::whereDate('scheduled_end', '<', today())
-            ->whereNotIn('status', ['completed', 'cancelled'])
-            ->count();
-
-        $lowStockMaterials = Material::whereColumn(
-            'quantity_on_hand',
-            '<=',
-            'reorder_level'
-        )->count();
-
-        $totalInventoryValue = Material::selectRaw(
-            'SUM(quantity_on_hand * unit_cost) as inventory_value'
-        )->value('inventory_value') ?? 0;
     }
 }
