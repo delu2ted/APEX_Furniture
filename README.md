@@ -1,63 +1,166 @@
+# APEX FURNITURE MANAGEMENT SYSTEM
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## 1. Project Overview
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The Apex Furniture Management System is a web-based application developed for Apex Custom Furniture & Commercial Interiors Ltd.
 
-## About Laravel
+The system is designed to streamline business operations by managing clients, furniture orders, product categories, designs, production activities, inventory, invoices and payments through a centralized platform.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+It provides role-based access to ensure that employees and clients can access functionality appropriate to their responsibilities.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Project Objectives
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Automate furniture order management.
+- Maintain organized client records.
+- Improve production task scheduling and tracking.
+- Monitor inventory and material usage.
+- Manage invoices and customer payments.
+- Provide clients with access to their orders and invoices.
+- Improve business reporting and operational efficiency.
 
-## Learning Laravel
+## 3. Technologies Used
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Technology | Purpose |
+|---|---|
+| PHP | Backend programming |
+| Laravel | Application framework |
+| MySQL | Database management |
+| Blade | Server-side templating |
+| Bootstrap 5 | Responsive user interface |
+| JavaScript | Frontend interactivity |
+| Chart.js | Data visualization |
+| Vite | Frontend asset management |
+| Git and GitHub | Version control |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 4. System Modules
 
-## Laravel Sponsors
+- Dashboard and business statistics
+- Client management
+- Category management
+- Order management
+- Design management
+- Production task management
+- Inventory management
+- Material usage tracking
+- Invoice management
+- Payment management
+- Client portal
+- Business reports
+- User authentication and profile management
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 5. User Roles
 
-### Premium Partners
+The system supports six user roles:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Role | Responsibilities |
+|---|---|
+| Administrator | Overall system management |
+| Sales Manager | Client, category and order management |
+| Designer | Design and category management |
+| Craftsman | Production and inventory activities |
+| Accountant | Invoice and payment management |
+| Client | Access to personal orders and invoices |
 
-## Contributing
+Access is controlled through role-based middleware.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 6. Installation and Configuration
 
-## Code of Conduct
+### Requirements
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.2 or later
+- Composer
+- Node.js and npm
+- MySQL
+- Git
 
-## Security Vulnerabilities
+### Clone the Repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/delu2ted/APEX_Furniture.git
+cd APEX_Furniture
+```
 
-## License
+### Install Dependencies
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# APEX_Furniture
->>>>>>> bcc950e1b2edada7a6cbacc5b633129bceccc5d7
+```bash
+composer install
+npm install
+```
+
+### Configure Environment
+
+Copy the environment example:
+
+```bash
+cp .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+Configure the database credentials in the `.env` file.
+
+### Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+### Build Frontend Assets
+
+```bash
+npm run build
+```
+
+### Start the Application
+
+```bash
+php artisan serve
+```
+
+Open:
+
+`http://127.0.0.1:8000`
+
+## 7. Authentication
+
+Users can log in using their registered email addresses and passwords.
+
+New client registrations automatically receive the client role.
+
+Internal roles should be assigned by an authorized administrator.
+
+## 8. Testing
+
+Run the automated test suite using:
+
+```bash
+php artisan test
+```
+
+The application passed 25 automated tests with 62 assertions during development.
+
+## 9. Security Features
+
+- User authentication
+- Role-based authorization
+- Password hashing
+- Request validation
+- CSRF protection
+- Middleware-protected routes
+- Client-specific record access
+
+## 10. Version Control
+
+The project is maintained using Git and GitHub.
+
+Repository:
+
+https://github.com/delu2ted/APEX_Furniture
+
+## 11. Conclusion
+
+The Apex Furniture Management System provides a centralized solution for managing furniture business operations. It integrates client management, order processing, production tracking, inventory management and financial administration into one application.
