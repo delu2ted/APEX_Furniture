@@ -56,6 +56,14 @@
             padding: 25px;
         }
 
+        .role-label {
+            color: #dce9df;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 20px 4px;
+        }
+
         @media(max-width: 767px) {
             .sidebar {
                 min-height: auto;
@@ -73,7 +81,6 @@
 <div class="container-fluid">
     <div class="row">
 
-        <!-- Sidebar -->
         <aside class="col-md-3 col-lg-2 sidebar p-0">
 
             <div class="brand">
@@ -83,64 +90,146 @@
 
             <nav class="py-3">
 
+                <div class="role-label">
+                    {{ str_replace('_', ' ', auth()->user()->role) }}
+                </div>
+
                 <a href="{{ route('dashboard') }}"
                    class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     <i class="bi bi-speedometer2 me-2"></i> Dashboard
                 </a>
 
-                <a href="{{ route('clients.index') }}">
-                    <i class="bi bi-people me-2"></i> Clients
-                </a>
+                {{-- Administrator --}}
+                @if(auth()->user()->hasRole('client'))
 
-                <a href="{{ route('categories.index') }}">
-                    <i class="bi bi-grid me-2"></i> Categories
-                </a>
+    <a href="{{ route('client.orders') }}">
+        <i class="bi bi-cart me-2"></i> My Orders
+    </a>
 
-                <a href="{{ route('orders.index') }}">
-                    <i class="bi bi-cart me-2"></i> Orders
-                </a>
+    <a href="{{ route('client.invoices') }}">
+        <i class="bi bi-receipt me-2"></i> My Invoices
+    </a>
 
-                <a href="{{ route('designs.index') }}">
-                    <i class="bi bi-pencil-square me-2"></i> Designs
-                </a>
+@endif
 
-                <a href="{{ route('production-tasks.index') }}">
-                    <i class="bi bi-tools me-2"></i> Production
-                </a>
+                {{-- Sales Manager --}}
+                @if(auth()->user()->hasRole('sales_manager'))
 
-                <a href="{{ route('materials.index') }}">
-                    <i class="bi bi-box-seam me-2"></i> Inventory
-                </a>
+                    <a href="{{ route('clients.index') }}">
+                        <i class="bi bi-people me-2"></i> Clients
+                    </a>
 
-                <a href="{{ route('invoices.index') }}">
-                    <i class="bi bi-receipt me-2"></i> Invoices
-                </a>
+                    <a href="{{ route('categories.index') }}">
+                        <i class="bi bi-grid me-2"></i> Categories
+                    </a>
 
-                <a href="{{ route('payments.index') }}">
-                    <i class="bi bi-cash-stack me-2"></i> Payments
-                </a>
+                    <a href="{{ route('orders.index') }}">
+                        <i class="bi bi-cart me-2"></i> Orders
+                    </a>
 
-                <a href="{{ route('reports.index') }}"
-                   class="{{ request()->routeIs('reports.*') ? 'active' : '' }}">
-                    <i class="bi bi-bar-chart me-2"></i> Reports
-                </a>
+                    <a href="{{ route('reports.index') }}">
+                        <i class="bi bi-bar-chart me-2"></i> Reports
+                    </a>
+
+                @endif
+
+                {{-- Designer --}}
+                @if(auth()->user()->hasRole('designer'))
+
+                    <a href="{{ route('categories.index') }}">
+                        <i class="bi bi-grid me-2"></i> Categories
+                    </a>
+
+                    <a href="{{ route('designs.index') }}">
+                        <i class="bi bi-pencil-square me-2"></i> Designs
+                    </a>
+
+                @endif
+
+                {{-- Craftsman --}}
+                @if(auth()->user()->hasRole('craftsman'))
+
+                    <a href="{{ route('production-tasks.index') }}">
+                        <i class="bi bi-tools me-2"></i> Production
+                    </a>
+
+                    <a href="{{ route('materials.index') }}">
+                        <i class="bi bi-box-seam me-2"></i> Inventory
+                    </a>
+
+                    <a href="{{ route('material-usages.index') }}">
+                        <i class="bi bi-box-arrow-up me-2"></i> Material Usage
+                    </a>
+
+                @endif
+
+                {{-- Accountant --}}
+                @if(auth()->user()->hasRole('accountant'))
+
+                    <a href="{{ route('invoices.index') }}">
+                        <i class="bi bi-receipt me-2"></i> Invoices
+                    </a>
+
+                    <a href="{{ route('payments.index') }}">
+                        <i class="bi bi-cash-stack me-2"></i> Payments
+                    </a>
+
+                    <a href="{{ route('reports.index') }}">
+                        <i class="bi bi-bar-chart me-2"></i> Reports
+                    </a>
+
+                @endif
+
+                {{-- Client --}}
+                @if(auth()->user()->hasRole('client'))
+                    <div class="px-4 py-3 text-white-50 small">
+                        Client portal features will appear here.
+                    </div>
+                @endif
 
             </nav>
+
         </aside>
 
-        <!-- Main content -->
         <main class="col-md-9 col-lg-10 p-0 main-content">
 
             <header class="topbar d-flex justify-content-between align-items-center">
+
                 <div>
                     <h5 class="mb-0">@yield('page-heading', 'Dashboard')</h5>
-                    <small class="text-muted">Apex Furniture Management System</small>
+                    <small class="text-muted">
+                        Apex Furniture Management System
+                    </small>
                 </div>
 
-                <div class="text-muted">
-                    <i class="bi bi-calendar3 me-1"></i>
-                    {{ now()->format('d M Y') }}
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="text-end">
+                        <div class="fw-semibold">
+                            {{ auth()->user()->name }}
+                        </div>
+                        <small class="text-muted">
+                            {{ now()->format('d M Y') }}
+                        </small>
+                    </div>
+
+                    <a href="{{ route('profile.edit') }}"
+                       class="btn btn-outline-success btn-sm"
+                       title="Profile">
+                        <i class="bi bi-person"></i>
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit"
+                                class="btn btn-outline-danger btn-sm"
+                                title="Logout">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
+
                 </div>
+
             </header>
 
             <div class="page-content">
@@ -148,20 +237,23 @@
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible fade show">
                         {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="alert"></button>
                     </div>
                 @endif
 
                 @if(session('error'))
                     <div class="alert alert-danger alert-dismissible fade show">
                         {{ session('error') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="alert"></button>
                     </div>
                 @endif
 
                 @yield('content')
 
             </div>
+
         </main>
 
     </div>

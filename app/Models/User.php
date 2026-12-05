@@ -35,6 +35,30 @@ class User extends Authenticatable
         ];
     }
 
+    public function orders()
+{
+    return $this->hasManyThrough(
+        Order::class,
+        Client::class,
+        'user_id',
+        'client_id',
+        'id',
+        'id'
+    );
+}
+
+public function invoices()
+{
+    return $this->hasManyThrough(
+        Invoice::class,
+        Client::class,
+        'user_id',
+        'client_id',
+        'id',
+        'id'
+    );
+}
+
     // A user may have a client profile.
     public function client(): HasOne
     {

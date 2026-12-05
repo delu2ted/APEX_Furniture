@@ -14,6 +14,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ClientPortalController;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,6 +92,23 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports', [ReportController::class, 'index'])
             ->name('reports.index');
     });
+
+    Route::middleware('role:client')->prefix('my-account')->name('client.')->group(function () {
+
+    Route::get('/orders', [ClientPortalController::class, 'orders'])
+        ->name('orders');
+
+    Route::get('/orders/{id}', [ClientPortalController::class, 'showOrder'])
+        ->name('orders.show');
+
+    Route::get('/invoices', [ClientPortalController::class, 'invoices'])
+        ->name('invoices');
+
+    Route::get('/invoices/{id}', [ClientPortalController::class, 'showInvoice'])
+        ->name('invoices.show');
+
+});
+
 });
 
 require __DIR__.'/auth.php';
